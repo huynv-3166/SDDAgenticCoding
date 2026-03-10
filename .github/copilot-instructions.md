@@ -64,9 +64,28 @@ docs/specs/             ← SDD specification documents
 supabase/migrations/    ← SQL migration files
 ```
 
-## Code Style Rules
+## MCP Servers
 
-- Use `async/await`, never `.then()` chains
+| Server | Config | Usage |
+|--------|--------|-------|
+| **Context7** | `.vscode/mcp.json` | Use `use context7` in prompts to fetch up-to-date library docs (Next.js, Supabase, Zod, Recharts, etc.) |
+
+When using Context7, add `use context7` to the prompt to resolve library-specific API questions against live documentation instead of training data.
+
+## Deployment
+
+- **Platform**: Vercel
+- **Config**: `expense-tracker/vercel.json`
+- **Required env vars** (set in Vercel Dashboard → Settings → Environment Variables):
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- **Deploy steps**:
+  1. Push branch to GitHub
+  2. Import repo in [vercel.com/new](https://vercel.com/new)
+  3. Set Root Directory to `expense-tracker`
+  4. Add env vars → Deploy
+
+
 - Server Components fetch data directly via Supabase server client
 - Client Components use `fetch()` to call API routes
 - Always handle loading and error states in UI
